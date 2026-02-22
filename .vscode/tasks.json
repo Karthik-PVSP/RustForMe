@@ -1,0 +1,14 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Rust: Build, Run & Remove PDB (active file)",
+      "type": "shell",
+      "group": { "kind": "build", "isDefault": true },
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "options": { "cwd": "${fileDirname}" },
+      "command": "rustc \"${fileBasename}\"; if ($?) { & \"${fileBasenameNoExtension}.exe\" }; Remove-Item \"${fileBasenameNoExtension}.pdb\" -ErrorAction SilentlyContinue",
+      "problemMatcher": []
+    }
+  ]
+}
